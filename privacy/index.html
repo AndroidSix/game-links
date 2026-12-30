@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var forced = (params.get("lang") || "").toLowerCase();
+      var languages = [];
+      if (navigator.languages && navigator.languages.length) {
+        languages = Array.prototype.slice.call(navigator.languages);
+      } else if (navigator.language) {
+        languages = [navigator.language];
+      }
+      var chinese = languages.some(function (item) {
+        var value = String(item || "").toLowerCase();
+        return value === "zh" || value.indexOf("zh-") === 0 || value === "cn";
+      });
+      var target = "en/";
+      if (forced === "zh" || forced === "cn") target = "zh/";
+      else if (forced === "en") target = "en/";
+      else if (chinese) target = "zh/";
+      location.replace(target + location.search + location.hash);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=en/">
+  </noscript>
+</head>
+<body>
+  <p><a href="en/">Privacy Policy</a> · <a href="zh/">隐私政策</a></p>
+</body>
+</html>
